@@ -1,0 +1,25 @@
+name: SAST
+
+on:
+  pull_request:
+
+jobs:
+  security-review:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: andrew010612/claude-code-security-review@main
+        with:
+          comment-pr: true
+          upload-results: true
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+          run-every-commit: true
+          claude-model: claude-opus-4-8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
